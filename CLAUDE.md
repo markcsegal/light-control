@@ -40,7 +40,11 @@ Plugin UUID: `io.github.markcsegal.keylight-control.streamdeck`.
 
 ## Status (2026-12-09)
 
-- v0.1.0 working locally: CLI verified against the owner's light, plugin
-  installed on their Stream Deck Mini.
-- Not yet a git repo or on GitHub. Release signing and notarization would reuse
-  webcam-control's `release.sh` approach (same Developer ID and notary profile).
+- **v0.1.0 released**: public at https://github.com/markcsegal/keylight-control,
+  with the plugin and CLI signed (Developer ID) and notarized. Release with
+  `git tag -a vX.Y.Z && scripts/release.sh`, then `gh release create`.
+- Verified by the owner on hardware: all five keys work on a Stream Deck Mini
+  with a Key Light MK.2, running the signed release (Little Snitch rule approved once).
+
+Ideas: Stream Deck+ dial support (turn for brightness/warmth, press to toggle);
+picking a specific light per key when there are several; presets.
