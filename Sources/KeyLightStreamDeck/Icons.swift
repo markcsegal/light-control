@@ -121,9 +121,11 @@ enum Icons {
             if g == .brightUp { c.move(to: CGPoint(x: 0.5, y: 0.42)); c.addLine(to: CGPoint(x: 0.5, y: 0.58)) }
             c.strokePath()
         case .warmer, .cooler:
-            c.setFillColor(g == .warmer ? amber : blue)
+            let tint = g == .warmer ? amber : blue
+            let dimmed = fg.alpha < 1 // dimmed key: fade the colour too
+            c.setFillColor(dimmed ? tint.copy(alpha: 0.35)! : tint)
             c.fillEllipse(in: CGRect(x: 0.22, y: 0.22, width: 0.56, height: 0.56))
-            c.setFillColor(fg == white ? keyBackground : fg)
+            c.setFillColor(dimmed ? cutout : (fg == white ? keyBackground : fg))
             triangle(c, center: CGPoint(x: 0.5, y: 0.5), size: 0.16, angle: g == .warmer ? .pi / 2 : -.pi / 2)
         case .keyLight:
             // A panel light on a pole, with a soft glow.

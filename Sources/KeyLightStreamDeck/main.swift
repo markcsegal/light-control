@@ -49,6 +49,8 @@ if let i = argv.firstIndex(of: "--preview"), i + 1 < argv.count {
         ("bright-down", .brightDown, Icons.keyBackground, Icons.white, "89%"),
         ("warmer", .warmer, Icons.keyBackground, Icons.white, "3350K"),
         ("cooler", .cooler, Icons.keyBackground, Icons.white, "3350K"),
+        ("warmer-limit", .warmer, Icons.keyBackground, Icons.dim, "2900K"),
+        ("bright-up-limit", .brightUp, Icons.keyBackground, Icons.dim, "100%"),
     ]
     for (n, g, bg, fg, l) in samples {
         try! Icons.png(g, size: 144, background: bg, foreground: fg, label: l).write(to: dir.appendingPathComponent("\(n).png"))
@@ -314,6 +316,18 @@ final class Plugin {
         updatePI()
     }
 
+    /// True when pressing this key can't change anything (already at the end of the range).
+    private func atLimit(_ action: String) -> Bool {
+        guard let s = state else { return false }
+        switch action {
+        case "brightness-up": return s.brightness >= LightState.brightnessRange.upperBound
+        case "brightness-down": return s.brightness <= LightState.brightnessRange.lowerBound
+        case "warmer": return s.temperature >= LightState.temperatureRange.upperBound
+        case "cooler": return s.temperature <= LightState.temperatureRange.lowerBound
+        default: return false
+        }
+    }
+
     private func render(_ ctx: String, _ action: String) {
         let bg = Icons.keyBackground
         let glyph: Glyph
@@ -339,11 +353,11 @@ final class Plugin {
         case "brightness-up", "brightness-down":
             glyph = action == "brightness-up" ? .brightUp : .brightDown
             label = state.map { "\($0.brightness)%" } ?? "–"
-            if state?.on == false { foreground = Icons.dim }
+            if state?.on == false || atLimit(action) { foreground = Icons.dim }
         case "warmer", "cooler":
             glyph = action == "warmer" ? .warmer : .cooler
             label = state.map { "\($0.kelvin)K" } ?? "–"
-            if state?.on == false { foreground = Icons.dim }
+            if state?.on == false || atLimit(action) { foreground = Icons.dim }
         default:
             return
         }
