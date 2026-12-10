@@ -41,6 +41,10 @@ Plugin UUID: `io.github.markcsegal.light-control.streamdeck`.
 - The owner runs **Little Snitch**: new binaries must be allowed before they can
   reach the LAN. A request that times out while curl works means it's blocked.
 - No dependencies (Apple frameworks only). Keep the not-affiliated notice.
+- **Marketplace requires** `SDKVersion: 3` and Stream Deck `MinimumVersion` 7.1+ (the Maker
+  Console upload check rejects anything less). SDK 3 enables Marketplace DRM, which makes the
+  plugin's files immutable: never read our own manifest.json or write into the plugin folder.
+  Verified 2026-12-10 that raw-WebSocket getGlobalSettings still gets a didReceiveGlobalSettings reply under SDK 3.
 
 ## Status (2026-12-09)
 
