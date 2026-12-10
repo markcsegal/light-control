@@ -31,7 +31,7 @@ enum Icons {
     /// With `label`, the glyph is drawn smaller in the top part and the label is
     /// rendered below it, shrunk to fit (Stream Deck titles can't be sized).
     static func png(_ glyph: Glyph, size: Int, background: CGColor?, foreground: CGColor = white,
-                    label: String? = nil) -> Data {
+                    label: String? = nil, mono: Bool? = nil) -> Data {
         let cs = CGColorSpace(name: CGColorSpace.sRGB)!
         let ctx = CGContext(data: nil, width: size, height: size, bitsPerComponent: 8, bytesPerRow: 0,
                             space: cs, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
@@ -56,7 +56,7 @@ enum Icons {
         ctx.setLineCap(.round)
         ctx.setLineJoin(.round)
         // Transparent background = action-list icon: Elgato requires those white-only.
-        draw(glyph, ctx, fg: foreground, cutout: background ?? keyBackground, mono: background == nil)
+        draw(glyph, ctx, fg: foreground, cutout: background ?? keyBackground, mono: mono ?? (background == nil))
         ctx.restoreGState()
 
         let data = NSMutableData()
