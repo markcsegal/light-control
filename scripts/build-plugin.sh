@@ -5,17 +5,17 @@
 set -euo pipefail
 cd "${0:A:h}/.."
 
-UUID="io.github.markcsegal.keylight-control.streamdeck"
+UUID="io.github.markcsegal.light-control.streamdeck"
 OUT="build/${UUID}.sdPlugin"
 
-swift build -c release --product KeyLightStreamDeck
+swift build -c release --product LightControlStreamDeck
 rm -rf "$OUT"
 mkdir -p "$OUT/bin"
 cp streamdeck/manifest.json "$OUT/"
 cp -R streamdeck/pi "$OUT/"
-cp .build/release/KeyLightStreamDeck "$OUT/bin/keylight-control-streamdeck"
-"$OUT/bin/keylight-control-streamdeck" --render-icons "$OUT/icons" >/dev/null
-codesign --force --sign - "$OUT/bin/keylight-control-streamdeck"
+cp .build/release/LightControlStreamDeck "$OUT/bin/light-control-streamdeck"
+"$OUT/bin/light-control-streamdeck" --render-icons "$OUT/icons" >/dev/null
+codesign --force --sign - "$OUT/bin/light-control-streamdeck"
 
 if [[ "${1:-}" == "--package" ]]; then
   (cd build && rm -f "${UUID}.streamDeckPlugin" && zip -qr "${UUID}.streamDeckPlugin" "${UUID}.sdPlugin")

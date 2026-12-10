@@ -12,7 +12,7 @@ cd "${0:A:h}/.."
 
 PROFILE="${NOTARY_PROFILE:-webcam-control-notary}"
 VERSION=$(git describe --tags --abbrev=0 | sed 's/^v//')
-PLUGIN_UUID="io.github.markcsegal.keylight-control.streamdeck"
+PLUGIN_UUID="io.github.markcsegal.light-control.streamdeck"
 DIST="build/release"
 
 IDENTITY=$(security find-identity -v -p codesigning | sed -n 's/.*"\(Developer ID Application: [^"]*\)".*/\1/p' | head -1)
@@ -32,12 +32,12 @@ notarize() { # $1 = zip to submit
 rm -rf "$DIST"; mkdir -p "$DIST"
 
 # --- CLI ---
-swift build -c release --product keylightctl
+swift build -c release --product lightctl
 mkdir -p "$DIST/cli"
-cp .build/release/keylightctl "$DIST/cli/keylightctl"
-sign "$DIST/cli/keylightctl"
-ditto -c -k "$DIST/cli" "$DIST/keylightctl-${VERSION}-macos.zip"
-notarize "$DIST/keylightctl-${VERSION}-macos.zip"   # bare binaries can't be stapled; Gatekeeper checks online
+cp .build/release/lightctl "$DIST/cli/lightctl"
+sign "$DIST/cli/lightctl"
+ditto -c -k "$DIST/cli" "$DIST/lightctl-${VERSION}-macos.zip"
+notarize "$DIST/lightctl-${VERSION}-macos.zip"   # bare binaries can't be stapled; Gatekeeper checks online
 rm -rf "$DIST/cli"
 
 # --- Stream Deck plugin ---
@@ -49,14 +49,14 @@ p, v = sys.argv[1], sys.argv[2]
 m = json.load(open(p)); parts = (v.split(".") + ["0"] * 4)[:4]; m["Version"] = ".".join(parts)
 json.dump(m, open(p, "w"), indent=2, ensure_ascii=False)
 PY
-sign "$PLUGIN/bin/keylight-control-streamdeck"
+sign "$PLUGIN/bin/light-control-streamdeck"
 (cd build && ditto -c -k --keepParent "${PLUGIN_UUID}.sdPlugin" "release/plugin-notarize.zip")
 notarize "$DIST/plugin-notarize.zip"
 rm "$DIST/plugin-notarize.zip"
 (cd build && rm -f "release/${PLUGIN_UUID}.streamDeckPlugin" && zip -qr "release/${PLUGIN_UUID}.streamDeckPlugin" "${PLUGIN_UUID}.sdPlugin")
 
 # --- Checks ---
-codesign --verify --strict --verbose=2 "$PLUGIN/bin/keylight-control-streamdeck"
+codesign --verify --strict --verbose=2 "$PLUGIN/bin/light-control-streamdeck"
 (cd "$DIST" && shasum -a 256 *.zip *.streamDeckPlugin > SHA256SUMS.txt)
 echo
 echo "Release ${VERSION} ready in ${DIST}:"

@@ -55,7 +55,8 @@ enum Icons {
         ctx.setStrokeColor(foreground)
         ctx.setLineCap(.round)
         ctx.setLineJoin(.round)
-        draw(glyph, ctx, fg: foreground, cutout: background ?? keyBackground)
+        // Transparent background = action-list icon: Elgato requires those white-only.
+        draw(glyph, ctx, fg: foreground, cutout: background ?? keyBackground, mono: background == nil)
         ctx.restoreGState()
 
         let data = NSMutableData()
@@ -99,7 +100,7 @@ enum Icons {
         c.fillPath()
     }
 
-    private static func draw(_ g: Glyph, _ c: CGContext, fg: CGColor, cutout: CGColor) {
+    private static func draw(_ g: Glyph, _ c: CGContext, fg: CGColor, cutout: CGColor, mono: Bool) {
         switch g {
         case .power:
             c.setLineWidth(0.075)
@@ -116,11 +117,20 @@ enum Icons {
                 c.addLine(to: CGPoint(x: 0.5 + 0.38 * cos(a), y: 0.5 + 0.38 * sin(a)))
             }
             c.strokePath()
-            c.setStrokeColor(cutout); c.setLineWidth(0.06)
+            if mono { c.setBlendMode(.clear) } else { c.setStrokeColor(cutout) }
+            c.setLineWidth(0.06)
             c.move(to: CGPoint(x: 0.42, y: 0.5)); c.addLine(to: CGPoint(x: 0.58, y: 0.5))
             if g == .brightUp { c.move(to: CGPoint(x: 0.5, y: 0.42)); c.addLine(to: CGPoint(x: 0.5, y: 0.58)) }
             c.strokePath()
+            c.setBlendMode(.normal)
         case .warmer, .cooler:
+            if mono {
+                // Outlined dot with a solid arrow.
+                c.setLineWidth(0.06)
+                c.strokeEllipse(in: CGRect(x: 0.20, y: 0.20, width: 0.60, height: 0.60))
+                triangle(c, center: CGPoint(x: 0.5, y: 0.5), size: 0.16, angle: g == .warmer ? .pi / 2 : -.pi / 2)
+                return
+            }
             let tint = g == .warmer ? amber : blue
             let dimmed = fg.alpha < 1 // dimmed key: fade the colour too
             c.setFillColor(dimmed ? tint.copy(alpha: 0.35)! : tint)
@@ -132,10 +142,12 @@ enum Icons {
             c.addPath(CGPath(roundedRect: CGRect(x: 0.16, y: 0.50, width: 0.68, height: 0.34),
                              cornerWidth: 0.06, cornerHeight: 0.06, transform: nil))
             c.fillPath()
-            c.setFillColor(amber)
+            // Glowing face: amber on the plugin icon, a cut-out in the white-only category icon.
+            if mono { c.setBlendMode(.clear) } else { c.setFillColor(amber) }
             c.addPath(CGPath(roundedRect: CGRect(x: 0.21, y: 0.55, width: 0.58, height: 0.24),
                              cornerWidth: 0.03, cornerHeight: 0.03, transform: nil))
             c.fillPath()
+            c.setBlendMode(.normal)
             c.setFillColor(fg)
             c.fill(CGRect(x: 0.465, y: 0.18, width: 0.07, height: 0.32))
             c.addPath(CGPath(roundedRect: CGRect(x: 0.30, y: 0.12, width: 0.40, height: 0.07),

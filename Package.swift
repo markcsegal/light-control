@@ -2,18 +2,18 @@
 import PackageDescription
 
 let package = Package(
-    name: "keylight-control",
+    name: "light-control",
     platforms: [.macOS(.v14)],
     products: [
         .library(name: "KeyLightKit", targets: ["KeyLightKit"]),
-        .executable(name: "keylightctl", targets: ["keylightctl"]),
-        .executable(name: "KeyLightStreamDeck", targets: ["KeyLightStreamDeck"]),
+        .executable(name: "lightctl", targets: ["lightctl"]),
+        .executable(name: "LightControlStreamDeck", targets: ["LightControlStreamDeck"]),
     ],
     targets: [
         // Bonjour discovery + the light's local HTTP API. Apple frameworks only.
         .target(name: "KeyLightKit"),
-        .executableTarget(name: "keylightctl", dependencies: ["KeyLightKit"]),
+        .executableTarget(name: "lightctl", dependencies: ["KeyLightKit"]),
         // Stream Deck plugin (native binary). Package with scripts/build-plugin.sh.
-        .executableTarget(name: "KeyLightStreamDeck", dependencies: ["KeyLightKit"]),
+        .executableTarget(name: "LightControlStreamDeck", dependencies: ["KeyLightKit"]),
     ]
 )

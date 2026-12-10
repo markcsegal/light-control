@@ -1,10 +1,10 @@
 import Foundation
 import KeyLightKit
 
-// keylightctl: control Elgato Key Lights on the local network from the shell.
+// lightctl: control Elgato Key Lights on the local network from the shell.
 
 let usage = """
-usage: keylightctl [--host ADDRESS] <command>
+usage: lightctl [--host ADDRESS] <command>
 
   list                  find lights on the network (Bonjour)
   status                show on/off, brightness and colour temperature

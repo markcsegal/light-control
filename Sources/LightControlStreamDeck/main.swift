@@ -2,7 +2,7 @@ import CoreGraphics
 import Foundation
 import KeyLightKit
 
-// Key Light Control — Stream Deck plugin (native; speaks the Stream Deck
+// Light Control — Stream Deck plugin (native; speaks the Stream Deck
 // WebSocket protocol directly, no SDK or Node runtime). Talks to Elgato Key
 // Lights over their local HTTP API; no Elgato Control Center needed.
 //
@@ -11,7 +11,7 @@ import KeyLightKit
 //   --render-icons <dir>   write the static manifest PNGs and exit
 //   --preview <dir>        write sample live key images (dev aid)
 
-let pluginID = "io.github.markcsegal.keylight-control.streamdeck"
+let pluginID = "io.github.markcsegal.light-control.streamdeck"
 
 // MARK: static icon export
 

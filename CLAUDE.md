@@ -1,4 +1,7 @@
-# CLAUDE.md: Key Light Control
+# CLAUDE.md: Light Control
+
+Formerly "Key Light Control" (repo `keylight-control`). Renamed for v0.2.0 before
+the Elgato Marketplace submission so the name doesn't lead with Elgato's product name.
 
 ## Why this exists
 
@@ -12,12 +15,12 @@ HTTP API from our own code.
 | Path | What |
 |---|---|
 | `Sources/KeyLightKit` | `LightState` and `KeyLightClient` (HTTP API), plus `KeyLightBrowser` (Bonjour `_elg._tcp` browsing via NWBrowser, resolved to the `.local` hostname via DNS-SD `DNSServiceResolve`) |
-| `Sources/keylightctl` | CLI |
-| `Sources/KeyLightStreamDeck` | Native Swift plugin speaking the Stream Deck WebSocket protocol (same pattern as webcam-control). Icons are drawn in code |
+| `Sources/lightctl` | CLI |
+| `Sources/LightControlStreamDeck` | Native Swift plugin speaking the Stream Deck WebSocket protocol (same pattern as webcam-control). Icons are drawn in code |
 | `streamdeck/manifest.json`, `streamdeck/pi/` | Manifest and a plain-HTML property inspector (manual address, discovery status) |
 | `scripts/build-plugin.sh` | Build plus dev install (restarts Stream Deck); `--package` makes a `.streamDeckPlugin` |
 
-Plugin UUID: `io.github.markcsegal.keylight-control.streamdeck`.
+Plugin UUID: `io.github.markcsegal.light-control.streamdeck`.
 
 ## API facts (verified on a Key Light MK.2, firmware 1.0.4)
 
@@ -40,11 +43,16 @@ Plugin UUID: `io.github.markcsegal.keylight-control.streamdeck`.
 
 ## Status (2026-12-09)
 
-- **v0.1.0 released**: public at https://github.com/markcsegal/keylight-control,
+- **v0.1.0 released**: public at https://github.com/markcsegal/light-control,
   with the plugin and CLI signed (Developer ID) and notarized. Release with
   `git tag -a vX.Y.Z && scripts/release.sh`, then `gh release create`.
 - Verified by the owner on hardware: all five keys work on a Stream Deck Mini
   with a Key Light MK.2, running the signed release (Little Snitch rule approved once).
+
+- **v0.2.0**: renamed to Light Control (new plugin UUID `io.github.markcsegal.light-control.streamdeck`,
+  CLI `lightctl`), white-only action-list icons as the Marketplace requires, softer description.
+- Next: Elgato Marketplace submission (288×288 app icon, 3+ gallery images at 1920×960,
+  declare AI use). The README's actions screenshot still shows the old name and colored icons.
 
 Ideas: Stream Deck+ dial support (turn for brightness/warmth, press to toggle);
 picking a specific light per key when there are several; presets.
