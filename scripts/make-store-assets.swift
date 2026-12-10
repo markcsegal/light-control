@@ -1,5 +1,5 @@
 // Draws the Elgato Marketplace assets into store/:
-//   app-icon.png (288×288) and gallery-1…3.png (1920×960).
+//   app-icon.png (288×288), thumbnail.png and gallery-1…3.png (1920×960).
 // Key images come from the plugin's own Icons.swift, so they match the deck.
 //
 //   mkdir -p .build/store && cp scripts/make-store-assets.swift .build/store/main.swift
@@ -103,6 +103,18 @@ func key(_ glyph: Glyph, bg: CGColor, fg: CGColor = Icons.white, label: String, 
 
 let appIcon = Icons.png(.keyLight, size: 288, background: Icons.keyBackground)
 try! appIcon.write(to: out.appendingPathComponent("app-icon.png"))
+
+// MARK: thumbnail: the store card (icon, name, one line)
+
+try! canvas(W, H) { r in
+    background(r)
+    let s: CGFloat = 340
+    let light = Icons.png(.keyLight, size: Int(s), background: nil, mono: false)
+    place(pngImage(light), in: CGRect(x: (CGFloat(W) - s) / 2, y: 470, width: s, height: s), shadow: false)
+    _ = text("Light Control", at: CGPoint(x: 0, y: 440), size: 120, width: CGFloat(W), align: .center)
+    _ = text("Your Key Light, on your Stream Deck", at: CGPoint(x: 0, y: 270), size: 46, weight: .medium,
+             color: textSub, width: CGFloat(W), align: .center)
+}.write(to: out.appendingPathComponent("thumbnail.png"))
 
 // MARK: gallery 1: what it is
 
