@@ -18,6 +18,7 @@ HTTP API from our own code.
 | `Sources/lightctl` | CLI |
 | `Sources/LightControlStreamDeck` | Native Swift plugin speaking the Stream Deck WebSocket protocol (same pattern as webcam-control). Icons are drawn in code |
 | `streamdeck/manifest.json`, `streamdeck/pi/` | Manifest and a plain-HTML property inspector (manual address, discovery status) |
+| `scripts/make-store-assets.swift` | Marketplace app icon and gallery images into `store/` (see header for how to run) |
 | `scripts/build-plugin.sh` | Build plus dev install (restarts Stream Deck); `--package` makes a `.streamDeckPlugin` |
 
 Plugin UUID: `io.github.markcsegal.light-control.streamdeck`.
@@ -51,8 +52,8 @@ Plugin UUID: `io.github.markcsegal.light-control.streamdeck`.
 
 - **v0.2.0**: renamed to Light Control (new plugin UUID `io.github.markcsegal.light-control.streamdeck`,
   CLI `lightctl`), white-only action-list icons as the Marketplace requires, softer description.
-- Next: Elgato Marketplace submission (288×288 app icon, 3+ gallery images at 1920×960,
-  declare AI use). The README's actions screenshot still shows the old name and colored icons.
+- Store assets ready in `store/` (`scripts/make-store-assets.swift`; reuses the plugin's Icons.swift).
+- Next: owner validates v0.2.0 at home, then Elgato Marketplace submission (declare AI use).
 
 Ideas: Stream Deck+ dial support (turn for brightness/warmth, press to toggle);
 picking a specific light per key when there are several; presets.
