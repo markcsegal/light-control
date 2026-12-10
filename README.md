@@ -4,6 +4,9 @@
 The plugin talks to the light directly over your local network, so there's no
 extra app to install or keep running on your Mac.
 
+<img src="docs/images/keys.png" width="313" alt="Stream Deck Mini page: Back, Brightness up and down at 40%, Warmer and Cooler at 3100K, and a Power key tinted warm showing On 40%">
+<img src="docs/images/actions.png" width="279" alt="Key Light Control actions in the Stream Deck app: Power, Brightness Up, Brightness Down, Warmer, Cooler">
+
 - **Stream Deck plugin** with five keys: **Power**, **Brightness +/−** and
   **Warmer/Cooler**. Each key shows the light's live state, and the Power key
   takes on the light's colour while it's on. Hold a +/− key to keep stepping.
