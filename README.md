@@ -36,7 +36,7 @@ Then drag the Light Control actions onto your keys.
 A tidy layout for a small deck like the Stream Deck Mini puts **Power** on the
 main page and a folder holding **Brightness +/−** and **Warmer/Cooler**.
 
-Requires macOS 14 or later and Stream Deck 6.4 or later.
+Requires macOS 14 or later and Stream Deck 7.1 or later.
 
 ## Finding the light
 
