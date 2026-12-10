@@ -1,0 +1,9 @@
+.build/
+.swiftpm/
+*.xcodeproj
+.DS_Store
+/Packages
+build/
+
+# Private notes for Claude Code (never commit)
+CLAUDE.local.md

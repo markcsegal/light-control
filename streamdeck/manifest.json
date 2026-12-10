@@ -1,0 +1,101 @@
+{
+  "Name": "Key Light Control",
+  "Description": "Control Elgato Key Lights directly over your local network: power, brightness and colour temperature. No Control Center app needed. Not affiliated with Elgato / Corsair.",
+  "Author": "Mark Segal",
+  "Version": "0.1.0.0",
+  "SDKVersion": 2,
+  "UUID": "io.github.markcsegal.keylight-control.streamdeck",
+  "CodePath": "bin/keylight-control-streamdeck",
+  "CodePathMac": "bin/keylight-control-streamdeck",
+  "Icon": "icons/plugin",
+  "Category": "Key Light Control",
+  "CategoryIcon": "icons/category",
+  "PropertyInspectorPath": "pi/index.html",
+  "OS": [
+    {
+      "Platform": "mac",
+      "MinimumVersion": "14"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "6.4"
+  },
+  "Actions": [
+    {
+      "Name": "Power",
+      "UUID": "io.github.markcsegal.keylight-control.streamdeck.power",
+      "Icon": "icons/action-power",
+      "Tooltip": "Toggle the light on or off. The key shows on/off and brightness, tinted to the light's colour.",
+      "States": [
+        {
+          "Image": "icons/key-power",
+          "ShowTitle": false
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ]
+    },
+    {
+      "Name": "Brightness Up",
+      "UUID": "io.github.markcsegal.keylight-control.streamdeck.brightness-up",
+      "Icon": "icons/action-brightness-up",
+      "Tooltip": "Brightness +5% (hold to repeat).",
+      "States": [
+        {
+          "Image": "icons/key-brightness-up",
+          "ShowTitle": false
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ]
+    },
+    {
+      "Name": "Brightness Down",
+      "UUID": "io.github.markcsegal.keylight-control.streamdeck.brightness-down",
+      "Icon": "icons/action-brightness-down",
+      "Tooltip": "Brightness −5% (hold to repeat).",
+      "States": [
+        {
+          "Image": "icons/key-brightness-down",
+          "ShowTitle": false
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ]
+    },
+    {
+      "Name": "Warmer",
+      "UUID": "io.github.markcsegal.keylight-control.streamdeck.warmer",
+      "Icon": "icons/action-warmer",
+      "Tooltip": "Warmer, more orange light (hold to repeat).",
+      "States": [
+        {
+          "Image": "icons/key-warmer",
+          "ShowTitle": false
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ]
+    },
+    {
+      "Name": "Cooler",
+      "UUID": "io.github.markcsegal.keylight-control.streamdeck.cooler",
+      "Icon": "icons/action-cooler",
+      "Tooltip": "Cooler, bluer light (hold to repeat).",
+      "States": [
+        {
+          "Image": "icons/key-cooler",
+          "ShowTitle": false
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ]
+    }
+  ],
+  "URL": "https://github.com/markcsegal/keylight-control"
+}

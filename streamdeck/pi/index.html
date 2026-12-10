@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Key Light Control</title>
+<style>
+  body { font-family: -apple-system, sans-serif; font-size: 9pt; color: #d8d8d8; background: transparent; margin: 0; padding: 8px 12px; }
+  .row { display: flex; align-items: flex-start; margin-bottom: 10px; }
+  .label { width: 90px; flex: none; color: #969696; padding-top: 4px; }
+  .value { flex: 1; min-width: 0; }
+  input { width: 100%; box-sizing: border-box; background: #3d3d3d; color: #d8d8d8; border: none; border-radius: 3px; padding: 4px 6px; font-size: 9pt; }
+  .hint { color: #808080; margin-top: 4px; line-height: 1.35; }
+  .light { padding: 2px 0; }
+  .host { color: #808080; }
+  button { background: #3d3d3d; color: #d8d8d8; border: none; border-radius: 3px; padding: 3px 8px; font-size: 9pt; margin-top: 4px; }
+</style>
+</head>
+<body>
+  <div class="row"><div class="label">Status</div><div class="value" id="status">…</div></div>
+  <div class="row"><div class="label">Lights found</div><div class="value"><div id="lights">…</div><button id="refresh">Refresh</button></div></div>
+  <div class="row">
+    <div class="label">Light address</div>
+    <div class="value">
+      <input id="address" placeholder="Automatic" spellcheck="false">
+      <div class="hint">Leave empty to control every Key Light found on the network. Or enter one light's IP address (for example 192.168.1.50) if it isn't found automatically.</div>
+    </div>
+  </div>
+<script>
+// Stream Deck calls this when the property inspector opens.
+let ws, piUUID;
+function connectElgatoStreamDeckSocket(port, uuid, registerEvent, info, actionInfo) {
+  piUUID = uuid;
+  ws = new WebSocket("ws://127.0.0.1:" + port);
+  ws.onopen = () => {
+    ws.send(JSON.stringify({ event: registerEvent, uuid }));
+    ws.send(JSON.stringify({ event: "getGlobalSettings", context: uuid }));
+  };
+  ws.onmessage = (e) => {
+    const msg = JSON.parse(e.data);
+    if (msg.event === "didReceiveGlobalSettings") {
+      const a = (msg.payload.settings || {}).address || "";
+      if (document.activeElement !== addr) addr.value = a;
+    } else if (msg.event === "sendToPropertyInspector") {
+      show(msg.payload);
+    }
+  };
+}
+
+const addr = document.getElementById("address");
+let timer;
+addr.addEventListener("input", () => {
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    if (ws) ws.send(JSON.stringify({ event: "setGlobalSettings", context: piUUID, payload: { address: addr.value.trim() } }));
+  }, 600);
+});
+document.getElementById("refresh").addEventListener("click", () => {
+  if (ws) ws.send(JSON.stringify({ event: "sendToPlugin", context: piUUID, payload: { refresh: true } }));
+});
+
+function show(p) {
+  document.getElementById("status").textContent = p.status || "";
+  const box = document.getElementById("lights");
+  box.textContent = "";
+  if (!p.lights || p.lights.length === 0) { box.textContent = "None yet"; return; }
+  for (const l of p.lights) {
+    const d = document.createElement("div"); d.className = "light";
+    d.textContent = l.name + " ";
+    const h = document.createElement("span"); h.className = "host"; h.textContent = l.host;
+    d.appendChild(h); box.appendChild(d);
+  }
+}
+</script>
+</body>
+</html>
