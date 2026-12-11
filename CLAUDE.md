@@ -57,7 +57,10 @@ Plugin UUID: `io.github.markcsegal.light-control.streamdeck`.
 - **v0.2.0**: renamed to Light Control (new plugin UUID `io.github.markcsegal.light-control.streamdeck`,
   CLI `lightctl`), white-only action-list icons as the Marketplace requires, softer description.
 - Store assets ready in `store/` (`scripts/make-store-assets.swift`; reuses the plugin's Icons.swift).
-- Next: owner validates v0.2.0 at home, then Elgato Marketplace submission (declare AI use).
+- **Submitted to the Elgato Marketplace for review 2026-12-10.** The Maker Console has no AI
+  toggle, so AI use is declared by an "AI disclosure:" paragraph appended to the listing
+  description. Review takes 4–10 working days; feedback arrives by email from maker@elgato.com.
+  Next: respond to review feedback, then link the listing from the README.
 
 Ideas: Stream Deck+ dial support (turn for brightness/warmth, press to toggle);
 picking a specific light per key when there are several; presets.
